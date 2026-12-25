@@ -1,1 +1,61 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celobux — Roblox Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#edf5ff;color:#173354}
+header{background:#fff;padding:20px;font-size:26px;font-weight:bold;color:#2463ae}
+main{max-width:600px;margin:auto;padding:20px}
+.hero{background:#b9d9ff;border-radius:20px;padding:25px}
+.card{background:white;border-radius:20px;padding:22px;margin-top:18px}
+input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;font-size:16px}
+input{border:1px solid #b6cce5}
+button{background:#2463ae;color:white;border:0;font-weight:bold}
+small{color:#58708a}
+</style>
+</head>
+<body>
+<header>✦ celobux</header>
+<main>
+<div class="hero">
+<h1>Celobux Store</h1>
+<p>Roblox needs, all in one place.</p>
+</div>
+<div class="card">
+<h2>Order Robux</h2>
+<p>Harga: Rp150 / Robux</p>
+<label>Username Roblox</label>
+<input id="username" placeholder="Masukkan username">
+<label>Jumlah Robux</label>
+<input id="jumlah" type="number" min="11"
+placeholder="Contoh: 100" oninput="hitung()">
+<h3 id="total">Total: Rp0</h3>
+<button onclick="checkout()">Checkout</button>
+<p id="hasil"></p>
+<small>Mode demo — tidak menerima pembayaran.</small>
+</div>
+</main>
+<script>
+function hitung(){
+const n=Number(document.getElementById("jumlah").value);
+document.getElementById("total").textContent=
+"Total: Rp"+(Math.max(0,n)*150).toLocaleString("id-ID");
+}
+function checkout(){
+const u=document.getElementById("username").value.trim();
+const n=Number(document.getElementById("jumlah").value);
+const hasil=document.getElementById("hasil");
+if(!u||!Number.isInteger(n)||n<11){
+hasil.textContent="Isi username dan jumlah minimal 11 Robux.";
+return;
+}
+hasil.textContent="Simulasi pesanan: "+n+
+" Robux untuk "+u+". Total Rp"+
+(n*150).toLocaleString("id-ID");
+}
+</script>
+</body>
+</html>
